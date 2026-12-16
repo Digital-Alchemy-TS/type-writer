@@ -114,7 +114,7 @@
       "**/*.code-search": true,
       "**/tools": true
     },
-    "typescript.preferences.importModuleSpecifier": "relative",
+    "js/ts.preferences.importModuleSpecifier": "relative",
     // ! Config files
     "files.associations": {
       "type_writer": "ini",
@@ -274,7 +274,7 @@
       }
     ],
     // ! </Decorative>
-    "typescript.tsdk": "node_modules/typescript/lib",
+    "js/ts.tsdk.path": "node_modules/typescript/lib",
     "CodeGPT.apiKey": "CodeGPT Plus Beta"
   }
 }

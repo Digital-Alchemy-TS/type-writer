@@ -10,6 +10,7 @@ apps/**/yarn.lock
 # Private keys
 **/*vsix
 hass/
+.type_writer
 
 # dependencies
 **/node_modules
