@@ -4,7 +4,7 @@ import { factory, SyntaxKind } from "typescript";
 
 export function SensorBuilder({ type_build }: TServiceParams) {
   type_build.domain.register<"sensor">({
-    async attributes(data) {
+    attributes(data) {
       return type_build.ast.attributes({ data: data.attributes as object });
     },
     domain: "sensor",

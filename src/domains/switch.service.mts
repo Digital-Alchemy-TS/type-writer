@@ -2,7 +2,7 @@ import { TServiceParams } from "@digital-alchemy/core";
 
 export function SwitchBuilder({ type_build }: TServiceParams) {
   type_build.domain.register<"switch">({
-    async attributes(data) {
+    attributes(data) {
       return type_build.ast.attributes({ data: data.attributes as object });
     },
     domain: "switch",

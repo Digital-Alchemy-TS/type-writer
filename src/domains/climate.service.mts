@@ -3,7 +3,7 @@ import { factory, SyntaxKind } from "typescript";
 
 export function ClimateBuilder({ type_build }: TServiceParams) {
   type_build.domain.register<"climate">({
-    async attributes(data) {
+    attributes(data) {
       const attributes = data.attributes as object as ClimateAttributes;
       return type_build.ast.attributes({
         data: attributes,

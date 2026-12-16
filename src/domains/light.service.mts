@@ -4,7 +4,7 @@ import { factory, SyntaxKind } from "typescript";
 
 export function LightBuilder({ type_build }: TServiceParams) {
   type_build.domain.register<"light">({
-    async attributes(data) {
+    attributes(data) {
       const attributes = data.attributes as object as Record<
         "supported_color_modes" | "effect_list",
         string[]

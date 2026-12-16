@@ -4,7 +4,7 @@ import { factory, SyntaxKind } from "typescript";
 export function WeatherBuilder({ type_build }: TServiceParams) {
   // @ts-expect-error ignore this
   type_build.domain.register<"weather">({
-    async attributes(data) {
+    attributes(data) {
       return type_build.ast.attributes({
         data: data.attributes,
         literal: [

@@ -186,7 +186,7 @@ export function Identifiers({ hass, logger }: TServiceParams) {
         if (domain(i.entity_id) === "update") {
           // if there is an ID collision between an update entity any something else, do not print update entity
           // hass.idBy.uniqueId implements matching logic to ignore the update entity
-          return !base.find(
+          return !base.some(
             item => item.unique_id === i.unique_id && item.entity_id !== i.entity_id,
           );
         }

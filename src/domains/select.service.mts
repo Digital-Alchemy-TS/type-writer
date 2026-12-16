@@ -3,7 +3,7 @@ import { factory, SyntaxKind } from "typescript";
 
 export function SelectBuilder({ type_build }: TServiceParams) {
   type_build.domain.register<"select">({
-    async attributes(data) {
+    attributes(data) {
       return type_build.ast.attributes({
         data: data.attributes,
       });

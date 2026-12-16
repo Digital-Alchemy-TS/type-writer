@@ -4,7 +4,7 @@ import { factory, SyntaxKind } from "typescript";
 export function CameraBuilder({ type_build }: TServiceParams) {
   // @ts-expect-error ignore this
   type_build.domain.register<"camera">({
-    async attributes(data) {
+    attributes(data) {
       return type_build.ast.attributes({
         data: data.attributes,
         literal: ["frontend_stream_type"],

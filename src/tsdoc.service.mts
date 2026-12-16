@@ -8,11 +8,48 @@ import {
 import { dump } from "js-yaml";
 import { addSyntheticLeadingComment, PropertySignature, SyntaxKind } from "typescript";
 
+function showSelectorContent(selector: ServiceListSelector) {
+  if (selector?.boolean === null) {
+    return false;
+  }
+  if (selector?.text === null) {
+    return false;
+  }
+  if (selector?.select) {
+    return false;
+  }
+  if (selector?.number === null) {
+    return false;
+  }
+  if (selector?.time === null) {
+    return false;
+  }
+  if (is.object(selector?.entity) && Object.keys(selector.entity).length === SINGLE) {
+    const entity = selector.entity;
+    if (entity.multiple === true) {
+      return false;
+    }
+    if (!is.empty(entity.domain)) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function domainMarker(property: PropertySignature, domain: ALL_DOMAINS) {
+  return addSyntheticLeadingComment(
+    property,
+    SyntaxKind.SingleLineCommentTrivia,
+    ` # MARK: ${domain}`,
+    true,
+  );
+}
+
 export function TSDoc({ config }: TServiceParams) {
   // #MARK: escapeCommentContent
   function escapeCommentContent(content: string = ""): string {
     // Always sanitize content first to prevent comment breaking
-    let sanitized = content.replace(/\*\//g, "[COMMENT_END]").replace(/\/\*/g, "[COMMENT_START]");
+    let sanitized = content.replaceAll("*/", "[COMMENT_END]").replaceAll("/*", "[COMMENT_START]");
 
     if (
       config.type_build.SHORTEN_COMMENTS &&
@@ -23,34 +60,6 @@ export function TSDoc({ config }: TServiceParams) {
     }
 
     return sanitized;
-  }
-
-  function showSelectorContent(selector: ServiceListSelector) {
-    if (selector?.boolean === null) {
-      return false;
-    }
-    if (selector?.text === null) {
-      return false;
-    }
-    if (selector?.select) {
-      return false;
-    }
-    if (selector?.number === null) {
-      return false;
-    }
-    if (selector?.time === null) {
-      return false;
-    }
-    if (is.object(selector?.entity) && Object.keys(selector.entity).length === SINGLE) {
-      const entity = selector.entity;
-      if (entity.multiple === true) {
-        return false;
-      }
-      if (!is.empty(entity.domain)) {
-        return false;
-      }
-    }
-    return true;
   }
 
   // #MARK: ServiceComment
@@ -132,15 +141,6 @@ export function TSDoc({ config }: TServiceParams) {
     out = out + "\n ";
 
     return addSyntheticLeadingComment(property, SyntaxKind.MultiLineCommentTrivia, out, true);
-  }
-
-  function domainMarker(property: PropertySignature, domain: ALL_DOMAINS) {
-    return addSyntheticLeadingComment(
-      property,
-      SyntaxKind.SingleLineCommentTrivia,
-      ` # MARK: ${domain}`,
-      true,
-    );
   }
 
   return { domainMarker, escapeCommentContent, parameterComment, serviceComment };

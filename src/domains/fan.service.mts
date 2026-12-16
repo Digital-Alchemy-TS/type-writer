@@ -4,7 +4,7 @@ import { factory } from "typescript";
 export function FanBuilder({ type_build }: TServiceParams) {
   // @ts-expect-error ignore this
   type_build.domain.register<"fan">({
-    async attributes(data) {
+    attributes(data) {
       const attributes = data.attributes as object as Record<"preset_modes", string[]>;
 
       return type_build.ast.attributes({

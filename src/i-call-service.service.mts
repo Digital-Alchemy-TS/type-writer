@@ -1,9 +1,10 @@
+import { inspect } from "node:util";
+
 import { DOWN, is, TServiceParams, UP } from "@digital-alchemy/core";
 import { HassServiceDTO, ServiceListField, ServiceListServiceTarget } from "@digital-alchemy/hass";
 import { factory, SyntaxKind, TypeElement, TypeNode, TypeParameterDeclaration } from "typescript";
-import { inspect } from "util";
 
-export async function ICallServiceExtension({ hass, type_build, logger }: TServiceParams) {
+export function ICallServiceExtension({ hass, type_build, logger }: TServiceParams) {
   return async function () {
     inspect.defaultOptions.depth = 1000;
     const domains = await hass.fetch.listServices();
