@@ -4,7 +4,7 @@ import { factory, SyntaxKind } from "typescript";
 export function EventBuilder({ type_build }: TServiceParams) {
   // @ts-expect-error ignore
   type_build.domain.register<"event">({
-    async attributes(data) {
+    attributes(data) {
       const attributes = data.attributes as object as { event_types: string[] };
       return type_build.ast.attributes({
         data: data.attributes,

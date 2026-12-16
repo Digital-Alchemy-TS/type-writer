@@ -2,7 +2,7 @@ import { TServiceParams } from "@digital-alchemy/core";
 
 export function BinarySensorBuilder({ type_build }: TServiceParams) {
   type_build.domain.register<"binary_sensor">({
-    async attributes(data) {
+    attributes(data) {
       return type_build.ast.attributes({ data: data.attributes });
     },
     domain: "binary_sensor",

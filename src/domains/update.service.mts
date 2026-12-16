@@ -4,7 +4,7 @@ import { factory } from "typescript";
 export function UpdateBuilder({ type_build }: TServiceParams) {
   // @ts-expect-error ignore
   type_build.domain.register<"update">({
-    async attributes(data) {
+    attributes(data) {
       return type_build.ast.attributes({
         data: data.attributes,
         literal: ["installed_version", "latest_version", "title"],
