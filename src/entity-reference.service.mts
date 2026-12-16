@@ -6,13 +6,29 @@ import {
   TPlatformId,
 } from "@digital-alchemy/hass";
 import { dump } from "js-yaml";
-import { addSyntheticLeadingComment, factory, PropertySignature, SyntaxKind } from "typescript";
+import {
+  addSyntheticLeadingComment,
+  factory,
+  PropertySignature,
+  SyntaxKind,
+  TypeNode,
+} from "typescript";
 
 // * asdf
 type TargetReference = {
   domain?: ALL_DOMAINS[];
   platform?: TPlatformId;
 };
+
+function domainTypeArgument(domains: readonly ALL_DOMAINS[]): TypeNode {
+  const [first, second] = domains;
+  if (first !== undefined && second === undefined) {
+    return factory.createLiteralTypeNode(factory.createStringLiteral(first));
+  }
+  return factory.createUnionTypeNode(
+    domains.map(domain => factory.createLiteralTypeNode(factory.createStringLiteral(domain))),
+  );
+}
 
 export function EntityReference({ logger, hass, type_build }: TServiceParams) {
   function buildTargetReference(data: TargetReference) {
@@ -26,21 +42,17 @@ export function EntityReference({ logger, hass, type_build }: TServiceParams) {
             ]),
           );
         }
-        // * PICK_FROM_PLATFORM<"platform", ..."domain"> | PICK_FROM_PLATFORM<"platform", ..."domain">[]
+        // * PICK_FROM_PLATFORM<"platform", "domain" | "domain"> | PICK_FROM_PLATFORM<"platform", "domain" | "domain">[]
         return factory.createParenthesizedType(
           factory.createUnionTypeNode([
             factory.createTypeReferenceNode(factory.createIdentifier("PICK_FROM_PLATFORM"), [
               factory.createLiteralTypeNode(factory.createStringLiteral(data.platform)),
-              ...data.domain.map(domain =>
-                factory.createLiteralTypeNode(factory.createStringLiteral(domain)),
-              ),
+              domainTypeArgument(data.domain),
             ]),
             factory.createArrayTypeNode(
               factory.createTypeReferenceNode(factory.createIdentifier("PICK_FROM_PLATFORM"), [
                 factory.createLiteralTypeNode(factory.createStringLiteral(data.platform)),
-                ...data.domain.map(domain =>
-                  factory.createLiteralTypeNode(factory.createStringLiteral(domain)),
-                ),
+                domainTypeArgument(data.domain),
               ]),
             ),
           ]),
@@ -68,7 +80,7 @@ export function EntityReference({ logger, hass, type_build }: TServiceParams) {
         ]),
       );
     }
-    // * PICK_ENTITY<..."domain"> | PICK_ENTITY<..."domain">[]
+    // * PICK_ENTITY<"domain" | "domain"> | PICK_ENTITY<"domain" | "domain">[]
     if (!is.empty(data?.domain?.[FIRST]) && is.empty(hass.idBy.domain(data.domain[FIRST]))) {
       return factory.createParenthesizedType(
         factory.createUnionTypeNode([
@@ -77,20 +89,18 @@ export function EntityReference({ logger, hass, type_build }: TServiceParams) {
         ]),
       );
     }
+    const pickEntityTypeArgs = () =>
+      is.empty(data?.domain) ? undefined : [domainTypeArgument(data.domain)];
     return factory.createParenthesizedType(
       factory.createUnionTypeNode([
         factory.createTypeReferenceNode(
           factory.createIdentifier("PICK_ENTITY"),
-          data?.domain?.map(domain =>
-            factory.createLiteralTypeNode(factory.createStringLiteral(domain)),
-          ),
+          pickEntityTypeArgs(),
         ),
         factory.createArrayTypeNode(
           factory.createTypeReferenceNode(
             factory.createIdentifier("PICK_ENTITY"),
-            data?.domain?.map(domain =>
-              factory.createLiteralTypeNode(factory.createStringLiteral(domain)),
-            ),
+            pickEntityTypeArgs(),
           ),
         ),
       ]),
