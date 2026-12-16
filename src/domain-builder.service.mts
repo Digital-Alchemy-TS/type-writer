@@ -75,5 +75,5 @@ export function DomainBuilder({ hass, logger }: TServiceParams) {
 type DomainBuilderOptions<DOMAIN extends ALL_DOMAINS = ALL_DOMAINS> = {
   domain: DOMAIN;
   state?: (state: ENTITY_STATE<ANY_ENTITY>) => TypeNode;
-  attributes?: (state: ENTITY_STATE<ANY_ENTITY>) => Promise<TypeNode>;
+  attributes?: (state: ENTITY_STATE<ANY_ENTITY>) => TypeNode | Promise<TypeNode>;
 };

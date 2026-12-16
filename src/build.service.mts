@@ -1,7 +1,7 @@
 import { DOWN, is, TServiceParams, UP } from "@digital-alchemy/core";
 import { ENTITY_STATE, PICK_ENTITY } from "@digital-alchemy/hass";
+import { exit } from "node:process";
 import { format } from "prettier";
-import { exit } from "process";
 import {
   createPrinter,
   createSourceFile,

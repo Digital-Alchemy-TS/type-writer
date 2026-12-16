@@ -52,7 +52,7 @@ export function Runner({ type_build, lifecycle, logger, config, hass, context }:
 
       const HALF_A_SECOND = 500;
 
-      const onUpdate = async () => {
+      const onUpdate = () => {
         clearInterval(clearHandle);
         clearHandle = setTimeout(async () => {
           logger.info(`Update received in Home Assistant. Writing new types...`);
