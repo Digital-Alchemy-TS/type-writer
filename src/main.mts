@@ -29,6 +29,8 @@ setImmediate(async () => {
     configuration: {
       boilerplate: { LOG_LEVEL: "info" },
     },
+    // File loading is opt-in. `.type_writer` / `~/.config/type_writer` are the documented setup.
+    configSources: { file: true },
   });
 });
 

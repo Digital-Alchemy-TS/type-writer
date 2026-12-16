@@ -16,6 +16,7 @@ npm i --save-dev @digital-alchemy/type-writer
 # run
 npx type-writer
 ```
+
 ![command](./docs/command.png)
 
 ### Watch mode
