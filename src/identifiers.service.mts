@@ -179,7 +179,12 @@ export function Identifiers({ hass, logger }: TServiceParams) {
       const base = hass.entity.registry.current
         // enforce has entity_id + unique id
         // ? when would an entity id be empty from inside type-writer?
-        .filter(i => !is.empty(i.entity_id) && (is.number(i.unique_id) || !is.empty(i.unique_id)));
+        .filter(
+          i =>
+            is.empty(i.disabled_by) &&
+            !is.empty(i.entity_id) &&
+            (is.number(i.unique_id) || !is.empty(i.unique_id)),
+        );
       const list = base.filter(i => {
         // @ts-expect-error need to add an update entity to dev-types
         // this is valid
