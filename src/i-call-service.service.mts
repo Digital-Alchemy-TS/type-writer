@@ -1,6 +1,7 @@
+import { inspect } from "node:util";
+
 import { DOWN, is, TServiceParams, UP } from "@digital-alchemy/core";
 import { HassServiceDTO, ServiceListField, ServiceListServiceTarget } from "@digital-alchemy/hass";
-import { inspect } from "node:util";
 import { factory, SyntaxKind, TypeElement, TypeNode, TypeParameterDeclaration } from "typescript";
 
 export function ICallServiceExtension({ hass, type_build, logger }: TServiceParams) {
