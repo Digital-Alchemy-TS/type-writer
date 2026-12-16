@@ -25,6 +25,13 @@
   "engines": {
     "node": ">=20"
   },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "26",
+      "onFail": "error"
+    }
+  },
   "exports": {
     ".": "./dist/index.mjs"
   },
